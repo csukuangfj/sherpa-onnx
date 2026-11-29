@@ -3,7 +3,7 @@ name: export-nemo-giga-am-to-onnx
 on:
   push:
     branches:
-      - export-giga-am-v3
+      - export-test
   workflow_dispatch:
 
 concurrency:
@@ -423,7 +423,7 @@ jobs:
       - name: Publish v3 and v4 to huggingface
         if: true
         env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN0 }}
         uses: nick-fields/retry@v3
         with:
           max_attempts: 5
