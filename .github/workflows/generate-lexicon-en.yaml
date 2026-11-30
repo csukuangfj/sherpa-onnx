@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - generate-lexicon-en
+      - export-lexicon
   workflow_dispatch:
 
 concurrency:
@@ -29,8 +30,14 @@ jobs:
         shell: bash
         run: ./scripts/piper/en/run.sh
 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release
+          path: ./scripts/piper/en/lexicon-en-*.txt
+
       - name: Release
-        if: github.repository_owner == 'csukuangfj'
+        if: false
+        # if: github.repository_owner == 'csukuangfj'
         uses: svenstaro/upload-release-action@v2
         with:
           file_glob: true
@@ -41,7 +48,7 @@ jobs:
           tag: tts-models
 
       - name: Release
-        if: github.repository_owner == 'k2-fsa'
+        # if: github.repository_owner == 'k2-fsa'
         uses: svenstaro/upload-release-action@v2
         with:
           file_glob: true
