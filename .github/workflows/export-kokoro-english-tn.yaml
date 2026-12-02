@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - export-kokoro-english-tn
+      - test-fst
   pull_request:
     branches:
       - master
@@ -111,7 +112,8 @@ jobs:
             ./kokoro-english-tn.wav
 
       - name: Release
-        if: github.repository_owner == 'csukuangfj' && github.event_name != 'pull_request'
+        if: false
+        # if: github.repository_owner == 'csukuangfj' && github.event_name != 'pull_request'
         uses: svenstaro/upload-release-action@v2
         with:
           file_glob: true
