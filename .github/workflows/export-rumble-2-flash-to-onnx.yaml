@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - export-rumble-2-flash-to-onnx
+      - export-rumble-2-flash
   workflow_dispatch:
 
 concurrency:
@@ -26,7 +27,7 @@ jobs:
       - name: Run
         shell: bash
         env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN0 }}
         run: |
           cd scripts/qwen3-asr
           chmod +x run.sh
@@ -125,7 +126,7 @@ jobs:
 
       - name: Publish to huggingface
         env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN0 }}
         uses: nick-fields/retry@v3
         with:
           max_attempts: 5
