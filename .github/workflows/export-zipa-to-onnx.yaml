@@ -1,6 +1,9 @@
 name: export-zipa-to-onnx
 
 on:
+  push:
+    branches:
+      - add-zipa-small-scripts
   workflow_dispatch:
 
 concurrency:
