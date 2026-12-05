@@ -133,9 +133,7 @@ def main():
     if sample_rate != 16000:
         import librosa
 
-        samples = librosa.resample(
-            samples, orig_sr=sample_rate, target_sr=16000
-        )
+        samples = librosa.resample(samples, orig_sr=sample_rate, target_sr=16000)
         sample_rate = 16000
 
     features = compute_feat(samples=samples, sample_rate=sample_rate)
@@ -160,7 +158,7 @@ def main():
             timestamps.append(i * 0.01 * model.subsampling_factor)
         prev = t
 
-    text = "".join([id2token[i] for i in unique_ids])
+    text = " ".join([id2token[i] for i in unique_ids])
     print(text)
     print("timestamps:", [round(t, 2) for t in timestamps])
 
