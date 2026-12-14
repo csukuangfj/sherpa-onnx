@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - export-nemo-parakeet-tdt-0.6b-v2
+      - parakeet-v3-int8-convs
   workflow_dispatch:
 
 concurrency:
@@ -26,7 +27,8 @@ jobs:
         # tarfile extract(filter=...) (PEP 706, backported in 3.10.12) and
         # nemo_toolkit's restore_from() crashes on it.
         python-version: ["3.11"]
-        version: ["v2", "v3", "ultra", "redux"]
+        #version: ["v2", "v3", "ultra", "redux"]
+        version: ["v3"]
 
     steps:
       - uses: actions/checkout@v4
