@@ -1,0 +1,121 @@
+name: export-t5gemma2
+
+on:
+  push:
+    branches:
+      - export-t5-gemma2
+  workflow_dispatch:
+
+concurrency:
+  group: export-t5gemma2-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  export-t5gemma2:
+    if: github.repository_owner == 'k2-fsa' || github.repository_owner == 'csukuangfj'
+    name: export t5gemma2
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python-version: ["3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install Python dependencies
+        shell: bash
+        run: |
+          pip install -q torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q transformers==5.13.0 tokenizers==0.22.2 onnx==1.22.0 onnxruntime==1.27.0 onnx_ir==0.2.1 huggingface_hub safetensors numpy
+          pip freeze
+
+      - name: Test exporter
+        shell: bash
+        run: |
+          pushd scripts/t5gemma2
+          python3 ./test_onnx.py --self-test
+          popd
+
+      - name: Free disk space and add swap
+        shell: bash
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android
+          df -h .
+
+          # Full reference checks can exceed hosted-runner RAM.
+          sudo fallocate -l 16G /mnt/t5gemma2.swap
+          sudo chmod 600 /mnt/t5gemma2.swap
+          sudo mkswap /mnt/t5gemma2.swap
+          sudo swapon /mnt/t5gemma2.swap
+
+      - name: Run export
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN0 }}
+          HF_HUB_DISABLE_PROGRESS_BARS: '1'
+          SKIP_SELF_TEST: '1'
+        shell: bash
+        run: |
+          pushd scripts/t5gemma2
+          bash ./run.sh
+          popd
+
+          mv -v scripts/t5gemma2/*.tar.bz2 .
+          mv -v scripts/t5gemma2/sherpa-onnx-t5gemma-2-1b-1b ./
+          mv -v scripts/t5gemma2/sherpa-onnx-t5gemma-2-1b-1b-int4 ./
+
+      - name: Release
+        uses: svenstaro/upload-release-action@v2
+        with:
+          file_glob: true
+          file: ./*.tar.bz2
+          overwrite: true
+          repo_name: k2-fsa/sherpa-onnx
+          repo_token: ${{ secrets.UPLOAD_GH_SHERPA_ONNX_TOKEN }}
+          tag: mt-models
+
+      - name: Publish to huggingface
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN0 }}
+        uses: nick-fields/retry@v3
+        with:
+          max_attempts: 20
+          timeout_seconds: 1200
+          shell: bash
+          command: |
+            set -e
+            git config --global user.email "csukuangfj@gmail.com"
+            git config --global user.name "Fangjun Kuang"
+
+            export GIT_LFS_SKIP_SMUDGE=1
+            export GIT_CLONE_PROTECTION_ACTIVE=false
+
+            models=(
+              sherpa-onnx-t5gemma-2-1b-1b
+              sherpa-onnx-t5gemma-2-1b-1b-int4
+            )
+            for d in ${models[@]}; do
+              rm -rf huggingface
+              git clone "https://${HF_TOKEN}@huggingface.co/csukuangfj/$d" huggingface
+
+              cp -av "$d"/* huggingface
+
+              pushd huggingface
+              git lfs track "*.onnx"
+              git lfs track "*.data"
+              git status
+              git add .
+
+              git diff --cached --quiet || git commit -m "add models"
+              git push "https://${HF_TOKEN}@huggingface.co/csukuangfj/$d" main
+              popd
+            done
+
+            rm -rf huggingface
