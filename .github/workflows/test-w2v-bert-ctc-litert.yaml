@@ -1,6 +1,9 @@
 name: test-w2v-bert-ctc-litert
 
 on:
+  push:
+    branches:
+      - w2v-bert-ctc-tflite
   pull_request:
     paths:
       - 'cmake/litert.cmake'
