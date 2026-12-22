@@ -136,6 +136,8 @@ bash ./run-whisper.sh
 rm -rf sherpa-onnx-whisper-tiny spoken-language-identification-test-wavs
 
 bash ./run-offline-punctuation.sh
+
+bash ./run-offline-machine-translation.sh
 rm -rf sherpa-onnx-punct-ct-transformer-zh-en-vocab272727-2024-04-12-int8
 
 bash ./run-moonshine-v2.sh

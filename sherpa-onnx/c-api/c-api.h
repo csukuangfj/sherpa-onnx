@@ -5816,6 +5816,19 @@ SHERPA_ONNX_API void SherpaOnnxOfflineTextStreamSetOption(
     const SherpaOnnxOfflineTextStream *stream, const char *key,
     const char *value);
 
+SHERPA_ONNX_API int32_t SherpaOnnxOfflineTextStreamHasOption(
+    const SherpaOnnxOfflineTextStream *stream, const char *key);
+SHERPA_ONNX_API const char *SherpaOnnxOfflineTextStreamGetOption(
+    const SherpaOnnxOfflineTextStream *stream, const char *key);
+
+/** Return nonzero when a string-valued request option has been assigned. */
+SHERPA_ONNX_API int32_t SherpaOnnxOfflineTextStreamHasOption(
+    const SherpaOnnxOfflineTextStream *stream, const char *key);
+
+/** Return a request option, or an empty string when it is absent. */
+SHERPA_ONNX_API const char *SherpaOnnxOfflineTextStreamGetOption(
+    const SherpaOnnxOfflineTextStream *stream, const char *key);
+
 /** Translate one stream and invoke the callback after each decoded chunk.
  * A chunk that reaches max_new_tokens is reported too, even when it has no EOS.
  */
