@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - export-melo-tts-onnx
+      - fix-ci
   workflow_dispatch:
 
 concurrency:
@@ -63,7 +64,7 @@ jobs:
             echo "pwd: $PWD"
             ls -lh ../scripts/melo-tts/zh_en
 
-            rm -rf ./
+            rm -rf ./*
 
             cp -v ../scripts/melo-tts/zh_en/*.onnx .
             cp -v ../scripts/melo-tts/zh_en/lexicon.txt .
@@ -104,7 +105,7 @@ jobs:
 
       - name: Publish to huggingface (English)
         env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN0 }}
         uses: nick-fields/retry@v3
         with:
           max_attempts: 20
@@ -125,7 +126,7 @@ jobs:
             echo "pwd: $PWD"
             ls -lh ../scripts/melo-tts/en
 
-            rm -rf ./
+            rm -rf ./*
 
             cp -v ../scripts/melo-tts/en/*.onnx .
             cp -v ../scripts/melo-tts/en/lexicon.txt .
