@@ -5,6 +5,7 @@ on:
     branches:
       - master
       - test-node-addon
+      - js-node-addon-mt
     paths:
       - '.github/workflows/test-nodejs-addon-api.yaml'
       - '.github/scripts/node-addon-tests/**'
@@ -139,6 +140,7 @@ jobs:
           - keyword-spotting
           - audio-tagging
           - speaker-identification
+          - machine-translation
           - spoken-language-identification
 
     steps:

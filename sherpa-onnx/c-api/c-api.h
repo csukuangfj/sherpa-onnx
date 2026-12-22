@@ -5816,6 +5816,17 @@ SHERPA_ONNX_API void SherpaOnnxOfflineTextStreamSetOption(
     const SherpaOnnxOfflineTextStream *stream, const char *key,
     const char *value);
 
+/** Return whether a per-request option exists on the stream. */
+SHERPA_ONNX_API int32_t SherpaOnnxOfflineTextStreamHasOption(
+    const SherpaOnnxOfflineTextStream *stream, const char *key);
+
+/** Return a stream-owned option value, or an empty string when absent.
+ * The returned pointer is valid until the stream's options are modified or
+ * the stream is destroyed.
+ */
+SHERPA_ONNX_API const char *SherpaOnnxOfflineTextStreamGetOption(
+    const SherpaOnnxOfflineTextStream *stream, const char *key);
+
 /** Translate one stream and invoke the callback after each decoded chunk.
  * A chunk that reaches max_new_tokens is reported too, even when it has no EOS.
  */

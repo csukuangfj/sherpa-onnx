@@ -23,11 +23,13 @@ const online_speech_denoiser = require('./online-speech-denoiser.js');
 const resampler = require('./resampler.js');
 const source_separation = require('./offline-source-separation.js');
 const externalBuffer = require('./external-buffer.js');
+const machine_translation = require('./offline-machine-translation.js');
 
 module.exports = {
   OnlineRecognizer : streaming_asr.OnlineRecognizer,
   OfflineRecognizer : non_streaming_asr.OfflineRecognizer,
   OfflineTts : non_streaming_tts.OfflineTts,
+  OfflineMachineTranslation : machine_translation.OfflineMachineTranslation,
   GenerationConfig : non_streaming_tts.GenerationConfig,
   readWave : wave.readWave,
   readWaveFromBinary : wave.readWaveFromBinary,

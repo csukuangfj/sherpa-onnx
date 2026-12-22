@@ -106,6 +106,34 @@
  */
 
 /**
+ * @typedef {Object} OfflineMachineTranslationConfig
+ * @property {Object} model
+ * @property {Object} model.voxnexus
+ * @property {string} model.voxnexus.encoder
+ * @property {string} model.voxnexus.decoder
+ * @property {string} model.voxnexus.tokenizer
+ * @property {number} [model.numThreads]
+ * @property {string} [model.provider]
+ * @property {number} [model.debug]
+ * @property {string} sourceLanguage
+ * @property {string} targetLanguage
+ * @property {number} [maxSourceTokens]
+ * @property {number} [maxNewTokens]
+ * @property {boolean} [splitText]
+ */
+
+/**
+ * @typedef {Object} OfflineTranslationChunkResult
+ * @property {string} sourceText
+ * @property {string} text
+ * @property {number} sourceBegin
+ * @property {number} sourceEnd
+ * @property {number} inputTokens
+ * @property {number} generatedTokens
+ * @property {number} progress
+ */
+
+/**
  * @typedef {Object} OnlineSpeechDenoiserHandle
  * @see src/online-speech-denoiser.cc
  */
