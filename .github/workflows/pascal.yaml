@@ -7,6 +7,7 @@ on:
       - pascal-api
       - pascal-vosk
       - pascal
+      - pascal-mt
     paths:
       - '.github/workflows/pascal.yaml'
       - 'cmake/**'
@@ -574,6 +575,16 @@ jobs:
           ./run.sh
           echo "---"
           ls -lh
+          popd
+
+      - name: Run Pascal test (machine translation)
+        if: matrix.os == 'ubuntu-latest'
+        shell: bash
+        run: |
+          cd ./pascal-api-examples
+          pushd machine-translation
+          ./run.sh
+          rm -rf sherpa-onnx-voxnexus-mt-0.6b-int4 *.o main
           popd
 
       - uses: actions/upload-artifact@v4

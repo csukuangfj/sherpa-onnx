@@ -5816,6 +5816,16 @@ SHERPA_ONNX_API void SherpaOnnxOfflineTextStreamSetOption(
     const SherpaOnnxOfflineTextStream *stream, const char *key,
     const char *value);
 
+/** Get a per-stream machine translation option. The returned pointer is owned
+ * by the stream and may be invalidated when the option is overwritten or the
+ * stream is destroyed. */
+SHERPA_ONNX_API const char *SherpaOnnxOfflineTextStreamGetOption(
+    const SherpaOnnxOfflineTextStream *stream, const char *key);
+
+/** Return 1 if the per-stream machine translation option exists; otherwise 0. */
+SHERPA_ONNX_API int32_t SherpaOnnxOfflineTextStreamHasOption(
+    const SherpaOnnxOfflineTextStream *stream, const char *key);
+
 /** Translate one stream and invoke the callback after each decoded chunk.
  * A chunk that reaches max_new_tokens is reported too, even when it has no EOS.
  */
