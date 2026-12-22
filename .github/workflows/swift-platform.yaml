@@ -116,6 +116,7 @@ jobs:
           - asr-fire-red
           - speaker-diarization
           - punctuation
+          - machine-translation
           - keyword-spotting
           - streaming-hlg
           - spoken-language-identification

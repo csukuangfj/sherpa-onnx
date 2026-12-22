@@ -1974,6 +1974,166 @@ public class SherpaOnnxOfflinePunctuationWrapper {
   }
 }
 
+// Offline machine translation
+
+public func sherpaOnnxOfflineMachineTranslationVoxNexusModelConfig(
+  encoder: String = "",
+  decoder: String = "",
+  tokenizer: String = ""
+) -> SherpaOnnxOfflineMachineTranslationVoxNexusModelConfig {
+  return SherpaOnnxOfflineMachineTranslationVoxNexusModelConfig(
+    encoder: toCPointer(encoder),
+    decoder: toCPointer(decoder),
+    tokenizer: toCPointer(tokenizer)
+  )
+}
+
+public func sherpaOnnxOfflineMachineTranslationModelConfig(
+  voxnexus: SherpaOnnxOfflineMachineTranslationVoxNexusModelConfig,
+  numThreads: Int = 1,
+  provider: String = "cpu",
+  debug: Int = 0
+) -> SherpaOnnxOfflineMachineTranslationModelConfig {
+  return SherpaOnnxOfflineMachineTranslationModelConfig(
+    voxnexus: voxnexus,
+    num_threads: Int32(numThreads),
+    provider: toCPointer(provider),
+    debug: Int32(debug)
+  )
+}
+
+public func sherpaOnnxOfflineMachineTranslationConfig(
+  model: SherpaOnnxOfflineMachineTranslationModelConfig,
+  sourceLanguage: String,
+  targetLanguage: String,
+  maxSourceTokens: Int = 64,
+  maxNewTokens: Int = 128,
+  splitText: Bool = true
+) -> SherpaOnnxOfflineMachineTranslationConfig {
+  return SherpaOnnxOfflineMachineTranslationConfig(
+    model: model,
+    source_language: toCPointer(sourceLanguage),
+    target_language: toCPointer(targetLanguage),
+    max_source_tokens: Int32(maxSourceTokens),
+    max_new_tokens: Int32(maxNewTokens),
+    split_text: splitText ? 1 : -1
+  )
+}
+
+public struct SherpaOnnxOfflineTranslationChunk {
+  public let sourceText: String
+  public let targetText: String
+  public let sourceBegin: Int64
+  public let sourceEnd: Int64
+  public let inputTokens: Int64
+  public let generatedTokens: Int64
+  public let progress: Float
+}
+
+public typealias SherpaOnnxOfflineTranslationCallback =
+  (SherpaOnnxOfflineTranslationChunk) -> Bool
+
+private final class SherpaOnnxOfflineTranslationCallbackBox {
+  let callback: SherpaOnnxOfflineTranslationCallback
+
+  init(_ callback: @escaping SherpaOnnxOfflineTranslationCallback) {
+    self.callback = callback
+  }
+}
+
+public class SherpaOnnxOfflineTextStreamWrapper {
+  public let stream: OpaquePointer!
+
+  init(stream: OpaquePointer!) {
+    self.stream = stream
+  }
+
+  deinit {
+    if let stream {
+      SherpaOnnxOfflineMachineTranslationDestroyStream(stream)
+    }
+  }
+
+  public func setSourceText(_ text: String) {
+    SherpaOnnxOfflineTextStreamSetSourceText(stream, toCPointer(text))
+  }
+
+  public func setOption(key: String, value: String) {
+    SherpaOnnxOfflineTextStreamSetOption(stream, toCPointer(key), toCPointer(value))
+  }
+
+  public func hasOption(key: String) -> Bool {
+    return SherpaOnnxOfflineTextStreamHasOption(stream, toCPointer(key)) != 0
+  }
+
+  public func getOption(key: String) -> String {
+    guard let value = SherpaOnnxOfflineTextStreamGetOption(stream, toCPointer(key))
+    else {
+      return ""
+    }
+    return String(cString: value)
+  }
+
+  public func getResultAsJson() -> String {
+    guard let p = SherpaOnnxOfflineMachineTranslationGetResultAsJson(stream) else {
+      return ""
+    }
+    let result = String(cString: p)
+    SherpaOnnxOfflineMachineTranslationFreeText(p)
+    return result
+  }
+}
+
+public class SherpaOnnxOfflineMachineTranslationWrapper {
+  public let ptr: OpaquePointer!
+
+  public init(config: UnsafePointer<SherpaOnnxOfflineMachineTranslationConfig>!) {
+    ptr = SherpaOnnxCreateOfflineMachineTranslation(config)
+  }
+
+  deinit {
+    if let ptr {
+      SherpaOnnxDestroyOfflineMachineTranslation(ptr)
+    }
+  }
+
+  public func createStream() -> SherpaOnnxOfflineTextStreamWrapper {
+    guard let ptr, let stream = SherpaOnnxOfflineMachineTranslationCreateStream(ptr)
+    else {
+      fatalError("Failed to create offline text stream")
+    }
+    return SherpaOnnxOfflineTextStreamWrapper(stream: stream)
+  }
+
+  public func translateStream(
+    _ stream: SherpaOnnxOfflineTextStreamWrapper,
+    callback: SherpaOnnxOfflineTranslationCallback? = nil
+  ) {
+    let box = callback.map { SherpaOnnxOfflineTranslationCallbackBox($0) }
+    let userData = box.map { Unmanaged.passUnretained($0).toOpaque() }
+    let cCallback: SherpaOnnxOfflineMachineTranslationCallback? = {
+      sourceText, targetText, sourceBegin, sourceEnd, inputTokens,
+      generatedTokens, progress, userData in
+      guard let userData else { return 1 }
+      let box = Unmanaged<SherpaOnnxOfflineTranslationCallbackBox>
+        .fromOpaque(userData).takeUnretainedValue()
+      let chunk = SherpaOnnxOfflineTranslationChunk(
+        sourceText: String(cString: sourceText!),
+        targetText: String(cString: targetText!),
+        sourceBegin: sourceBegin,
+        sourceEnd: sourceEnd,
+        inputTokens: inputTokens,
+        generatedTokens: generatedTokens,
+        progress: progress
+      )
+      return box.callback(chunk) ? 1 : 0
+    }
+    SherpaOnnxOfflineMachineTranslationTranslateStream(
+      ptr, stream.stream, callback == nil ? nil : cCallback, userData
+    )
+  }
+}
+
 public func sherpaOnnxOnlinePunctuationModelConfig(
   cnnBiLstm: String,
   bpeVocab: String,
