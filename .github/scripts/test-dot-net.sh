@@ -307,6 +307,10 @@ cd ../offline-punctuation
 ./run.sh
 cleanup_model_files
 
+cd ../offline-machine-translation
+bash ./run.sh
+cleanup_model_files
+
 cd ../online-punctuation
 ./run.sh
 cleanup_model_files
