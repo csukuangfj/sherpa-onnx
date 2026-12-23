@@ -19,6 +19,8 @@ const sherpa_onnx_speech_enhancement =
     require('./sherpa-onnx-speech-enhancement.js');
 const sherpa_onnx_forced_aligner =
     require('./sherpa-onnx-forced-aligner.js');
+const sherpa_onnx_machine_translation =
+    require('./sherpa-onnx-machine-translation.js');
 
 
 
@@ -32,6 +34,11 @@ function createOfflineRecognizer(config) {
 
 function createOfflineTts(config) {
   return sherpa_onnx_tts.createOfflineTts(wasmModule, config);
+}
+
+function createOfflineMachineTranslation(config) {
+  return new sherpa_onnx_machine_translation.OfflineMachineTranslation(
+      config, wasmModule);
 }
 
 function createKws(config) {
@@ -112,6 +119,7 @@ module.exports = {
   createOnlineRecognizer,
   createOfflineRecognizer,
   createOfflineTts,
+  createOfflineMachineTranslation,
   createKws,
   readWave,
   readWaveFromBinaryData,

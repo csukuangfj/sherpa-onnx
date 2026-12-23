@@ -49,6 +49,18 @@ set(exported_functions
   SherpaOnnxOfflineStreamGetOption
   SherpaOnnxOfflineStreamHasOption
   SherpaOnnxOfflineStreamSetOption
+  # machine translation
+  SherpaOnnxCreateOfflineMachineTranslation
+  SherpaOnnxDestroyOfflineMachineTranslation
+  SherpaOnnxOfflineMachineTranslationCreateStream
+  SherpaOnnxOfflineMachineTranslationDestroyStream
+  SherpaOnnxOfflineTextStreamSetSourceText
+  SherpaOnnxOfflineTextStreamSetOption
+  SherpaOnnxOfflineTextStreamHasOption
+  SherpaOnnxOfflineTextStreamGetOption
+  SherpaOnnxOfflineMachineTranslationTranslateStream
+  SherpaOnnxOfflineMachineTranslationGetResultAsJson
+  SherpaOnnxOfflineMachineTranslationFreeText
   SherpaOnnxOfflineRecognizerSetConfig
   # online kws
   SherpaOnnxCreateKeywordSpotter

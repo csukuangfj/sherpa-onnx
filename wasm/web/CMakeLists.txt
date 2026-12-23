@@ -21,6 +21,7 @@ install(
   FILES
     "$<TARGET_FILE_DIR:sherpa-onnx-wasm-web>/sherpa-onnx-wasm-web.js"
     "$<TARGET_FILE_DIR:sherpa-onnx-wasm-web>/sherpa-onnx-wasm-web.wasm"
+    ${CMAKE_SOURCE_DIR}/wasm/nodejs/sherpa-onnx-machine-translation.js
   DESTINATION
     bin/wasm/web
 )

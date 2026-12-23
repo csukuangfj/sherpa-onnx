@@ -6,6 +6,7 @@ on:
       - master
       - nodejs-api
       - js-vad
+      - js-wasm-mt
     paths:
       - '.github/workflows/test-nodejs.yaml'
       - '.github/scripts/nodejs-wasm/**'
@@ -103,7 +104,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [version-vosk, forced-alignment, speech-enhancement, tts, asr, speech-enhancement-asr, speaker-diarization, sense-voice-offline, vad-moonshine-silero, vad-moonshine-ten, vad-moonshine-fire-red, vad-whisper-silero, vad-whisper-ten, vad-whisper-fire-red, vad-sense-voice-silero, vad-sense-voice-ten, vad-sense-voice-fire-red]
+        shard: [version-vosk, forced-alignment, speech-enhancement, tts, asr, speech-enhancement-asr, speaker-diarization, sense-voice-offline, machine-translation, vad-moonshine-silero, vad-moonshine-ten, vad-moonshine-fire-red, vad-whisper-silero, vad-whisper-ten, vad-whisper-fire-red, vad-sense-voice-silero, vad-sense-voice-ten, vad-sense-voice-fire-red]
 
     steps:
       - uses: actions/checkout@v4
