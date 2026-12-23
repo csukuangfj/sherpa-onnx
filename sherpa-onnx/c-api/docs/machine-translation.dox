@@ -68,6 +68,10 @@ the backend-specific chunking behavior with
 @ref SherpaOnnxOfflineTextStreamSetOption(). VoxNexus recognizes the string
 options `source_language` and `target_language`, and the integer options
 `max_source_tokens`, `max_new_tokens`, and `split_text`.
+Use @ref SherpaOnnxOfflineTextStreamHasOption() and
+@ref SherpaOnnxOfflineTextStreamGetOption() to check whether an option is set
+and retrieve its string value. The returned option string is owned by the
+stream and remains valid until its options change or the stream is destroyed.
 
 @code
 static int32_t OnChunk(const char *source_text, const char *target_text,

@@ -15,7 +15,8 @@ import 'package:sherpa_onnx_web/sherpa_onnx_web.dart'
 /// Import this library to access offline and streaming ASR, text-to-speech,
 /// VAD, speaker identification, speaker diarization, punctuation restoration,
 /// audio tagging, spoken language identification, speech denoising, forced
-/// alignment, and WAV I/O helpers from a single entry point.
+/// alignment, offline machine translation, and WAV I/O helpers from a single
+/// entry point.
 ///
 /// ## Initialization
 ///
@@ -52,6 +53,7 @@ import 'package:sherpa_onnx_web/sherpa_onnx_web.dart'
 /// - `non-streaming-asr/` — offline speech recognition
 /// - `streaming-asr/` — streaming speech recognition
 /// - `tts/` — text-to-speech
+/// - `machine-translation/` — offline text translation
 /// - `speaker-diarization/` — speaker diarization
 
 export 'src/audio_tagging_config.dart';
@@ -66,6 +68,9 @@ export 'src/kaldi_model_config.dart';
 export 'src/keyword_spotter_config.dart';
 export 'src/web/keyword_spotter.dart'
     if (dart.library.io) 'src/keyword_spotter.dart';
+export 'src/offline_machine_translation_config.dart';
+export 'src/web/offline_machine_translation.dart'
+    if (dart.library.io) 'src/offline_machine_translation.dart';
 export 'src/offline_punctuation_config.dart';
 export 'src/web/offline_punctuation.dart'
     if (dart.library.io) 'src/offline_punctuation.dart';

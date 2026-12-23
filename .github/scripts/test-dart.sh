@@ -5,6 +5,14 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/common.sh"
 cd dart-api-examples
 
+if [[ "${RUNNER_OS:-}" == "Linux" ]]; then
+  echo '----------Machine translation----------'
+  pushd machine-translation
+  ./run.sh
+  rm -rf sherpa-onnx-voxnexus-mt-0.6b-int4
+  popd
+fi
+
 echo '----------Version----------'
 pushd version
 ./run.sh

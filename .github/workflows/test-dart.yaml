@@ -7,6 +7,7 @@ on:
       - dart-api
       - dart-vosk
       - dart
+      - dart-mt
     paths:
       - '.github/workflows/test-dart.yaml'
       - 'dart-api-examples/**'
@@ -199,6 +200,7 @@ jobs:
           cp scripts/dart/forced-alignment-english-pubspec.yaml dart-api-examples/forced-alignment-english/pubspec.yaml
           cp scripts/dart/forced-alignment-chinese-pubspec.yaml dart-api-examples/forced-alignment-chinese/pubspec.yaml
           cp scripts/dart/version-pubspec.yaml dart-api-examples/version/pubspec.yaml
+          cp scripts/dart/machine-translation-pubspec.yaml dart-api-examples/machine-translation/pubspec.yaml
 
           cp scripts/dart/sherpa-onnx-pubspec.yaml flutter/sherpa_onnx/pubspec.yaml
 

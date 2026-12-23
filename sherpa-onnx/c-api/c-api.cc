@@ -4649,6 +4649,24 @@ void SherpaOnnxOfflineTextStreamSetOption(
   stream->impl->SetOption(key, value);
 }
 
+int32_t SherpaOnnxOfflineTextStreamHasOption(
+    const SherpaOnnxOfflineTextStream *stream, const char *key) {
+  if (!stream || !stream->impl || !key) {
+    return 0;
+  }
+
+  return stream->impl->HasOption(key) ? 1 : 0;
+}
+
+const char *SherpaOnnxOfflineTextStreamGetOption(
+    const SherpaOnnxOfflineTextStream *stream, const char *key) {
+  if (!stream || !stream->impl || !key) {
+    return "";
+  }
+
+  return stream->impl->GetOption(key).c_str();
+}
+
 void SherpaOnnxOfflineMachineTranslationTranslateStream(
     const SherpaOnnxOfflineMachineTranslation *translator,
     const SherpaOnnxOfflineTextStream *stream,
