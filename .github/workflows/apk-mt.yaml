@@ -3,6 +3,7 @@ name: apk-mt
 on:
   push:
     branches:
+      - fix-int4
       - android-mt-2
       - android-mt
       - apk

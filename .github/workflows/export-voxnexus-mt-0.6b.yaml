@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - export-voxnexus-mt-0.6b
+      - fix-int4
   workflow_dispatch:
 
 concurrency:
