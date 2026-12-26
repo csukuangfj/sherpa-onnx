@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - refactor-kokoro-2
+      - ci-1
 
   workflow_dispatch:
 
@@ -20,7 +21,8 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest]
-        version: ["0.19", "1.0", "1.1-zh", "nabra"]
+        #version: ["0.19", "1.0", "1.1-zh", "nabra"]
+        version: ["1.0", "1.1-zh"]
         python-version: ["3.10"]
 
     steps:
